@@ -1,0 +1,1159 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Root variables for colors and backgrounds, enabling easy theme switching */
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --accent-color: #A090EE;
+
+    --text-color-light: #333333;
+    --text-color-dark: #E0E0E0;
+    --text-color-light-rgb: 51, 51, 51; /* RGB values for rgba */
+    --text-color-dark-rgb: 224, 224, 224;
+
+    --background-home-start: #667eea; /* Gradient start for hero section */
+    --background-home-end: #764ba2;   /* Gradient end for hero section */
+    --background-sections-light: #F8F8F8; /* Light theme section background */
+    --background-sections-light-alt: #EFEFEF; /* Alternate light section background */
+
+    --background-home-start-dark: #1f005c; /* Dark theme gradient start for hero */
+    --background-home-end-dark: #3a006c;   /* Dark theme gradient end for hero */
+    --background-sections-dark: #1A1A1A; /* Dark theme section background */
+    --background-sections-dark-alt: #222222; /* Alternate dark section background */
+    --background-general-dark: #0A0A0A; /* General dark background */
+
+    --glass-background-light: rgba(255, 255, 255, 0.4); /* Glassmorphism background light */
+    --glass-border-light: rgba(255, 255, 255, 0.5);     /* Glassmorphism border light */
+    --shadow-light: rgba(0, 0, 0, 0.08); /* Shadow for light theme */
+    --input-background-light: #FFFFFF; /* Input background light */
+
+    --glass-background-dark: rgba(0, 0, 0, 0.3); /* Glassmorphism background dark */
+    --glass-border-dark: rgba(255, 255, 255, 0.1);     /* Glassmorphism border dark */
+    --shadow-dark: rgba(0, 0, 0, 0.6); /* Shadow for dark theme */
+    --input-background-dark: #2C2C2E; /* Input background dark */
+}
+
+/* Universal box-sizing for consistent layout */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Base body styles, sets font, removes default margins, and transitions for dark mode */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.7;
+    color: var(--text-color-light);
+    background-color: var(--background-sections-light);
+    transition: background-color 0.8s ease-in-out, color 0.8s ease-in-out;
+    overflow-x: hidden; /* Prevents horizontal scroll */
+}
+
+/* Dark mode body styles, overrides light mode colors */
+body.dark-mode {
+    color: var(--text-color-dark);
+    background-color: var(--background-sections-dark);
+}
+
+/* Header styles, sticky position, glassmorphism effect, and shadow */
+header {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px var(--shadow-light);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+    transition: background 0.6s ease-in-out, box-shadow 0.6s ease-in-out, border-bottom 0.6s ease-in-out;
+}
+
+/* Dark mode header styles */
+body.dark-mode header {
+    background: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 8px var(--shadow-dark);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Navigation bar layout */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0.8rem 2.5rem;
+}
+
+/* Logo styling */
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -0.02em;
+    transition: color 0.3s ease-in-out;
+}
+.logo:hover {
+    color: var(--secondary-color);
+}
+
+/* Navigation links list */
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 2.5rem;
+}
+
+/* Navigation link styling with hover and active effects */
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color-light);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 0;
+    position: relative;
+    transition: color 0.3s ease-in-out, transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Underline effect for nav links on hover/active */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    left: 50%;
+    bottom: -5px;
+    transform: translateX(-50%);
+    transition: width 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    border-radius: 1px;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+/* Dark mode nav link styling */
+body.dark-mode .nav-links a {
+    color: var(--text-color-dark);
+}
+
+body.dark-mode .nav-links a:hover {
+    color: var(--primary-color);
+}
+body.dark-mode .nav-links a.active::after {
+    background-color: var(--primary-color);
+}
+
+/* Dark mode toggle button styling */
+.dark-mode-button {
+    background: transparent;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--text-color-light);
+    transition: color 0.3s ease-in-out, background-color 0.3s ease-in-out, transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    padding: 0.6rem;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dark-mode-button:hover {
+    color: var(--primary-color);
+    background-color: rgba(102, 126, 234, 0.1);
+    transform: scale(1.08);
+}
+
+/* Dark mode button colors in dark mode */
+body.dark-mode .dark-mode-button {
+    color: var(--text-color-dark);
+}
+
+body.dark-mode .dark-mode-button:hover {
+    color: var(--primary-color);
+    background-color: rgba(102, 126, 234, 0.1);
+}
+
+/* Hero section styling, full height and gradient background */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--background-home-start) 0%, var(--background-home-end) 100%);
+    color: white;
+    transition: background 0.8s ease-in-out, color 0.8s ease-in-out;
+}
+
+/* Dark mode hero section background */
+body.dark-mode .hero-section {
+    background: linear-gradient(135deg, var(--background-home-start-dark) 0%, var(--background-home-end-dark) 100%);
+    color: var(--text-color-dark);
+}
+
+/* Hero content layout (text and image) */
+.hero-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 2rem;
+}
+
+/* Hero text styling */
+.hero-text {
+    flex: 1.2;
+    text-align: left;
+    max-width: 650px;
+}
+
+.hero-text h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: white;
+    letter-spacing: -0.03em;
+}
+
+.hero-text .highlight {
+    color: #F8F8F8;
+}
+
+.hero-text p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 400;
+}
+
+/* Hero image container and image styling */
+.hero-image {
+    flex: 0 0 380px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.hero-image img:hover {
+    transform: scale(1.03) rotate(1deg);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+}
+body.dark-mode .hero-image img {
+    border: 5px solid var(--primary-color);
+}
+body.dark-mode .hero-image img:hover {
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+}
+
+/* Social links on hero section */
+.social-links-home {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1.8rem;
+    justify-content: flex-start;
+}
+
+.social-links-home a {
+    color: white;
+    font-size: 2.2rem;
+    transition: color 0.3s ease-in-out, transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.social-links-home a:hover {
+    color: #F8F8F8;
+    transform: translateY(-8px) scale(1.1);
+}
+
+/* General section container styles */
+.section-container {
+    padding: 6rem 2.5rem;
+    text-align: center;
+    background-color: var(--background-sections-light);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    transition: background-color 0.8s ease-in-out, color 0.8s ease-in-out;
+}
+
+/* Dark mode section container background */
+body.dark-mode .section-container {
+    background-color: var(--background-sections-dark);
+}
+
+/* Specific background for Skills and Contact sections */
+#skills, #contact {
+    background-color: var(--background-sections-light-alt);
+}
+
+/* Dark mode specific background for Skills and Contact sections */
+body.dark-mode #skills, body.dark-mode #contact {
+    background-color: var(--background-sections-dark-alt);
+}
+
+/* Max width for content within sections */
+.section-container > *:not(h2) {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.skills-grid, .projects-grid, .contact-content {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1100px;
+}
+
+/* Section heading styles with underline effect */
+.section-container h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 3rem;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    color: var(--text-color-light);
+    letter-spacing: -0.02em;
+}
+
+body.dark-mode .section-container h2 {
+    color: var(--text-color-dark);
+}
+
+.section-container h2::after {
+    content: '';
+    position: absolute;
+    width: 70px;
+    height: 4px;
+    background-color: var(--primary-color);
+    left: 50%;
+    bottom: -15px;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+body.dark-mode .section-container h2::after {
+    background-color: var(--primary-color);
+}
+
+/* General paragraph styling within sections */
+.section-container p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto 2rem auto;
+    color: var(--text-color-light);
+    font-weight: 400;
+}
+
+body.dark-mode .section-container p {
+    color: var(--text-color-dark);
+}
+
+/* About section specific paragraph alignment */
+#about p {
+    text-align: left;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto 2rem auto;
+    color: var(--text-color-light);
+    font-weight: 400;
+}
+
+body.dark-mode #about p {
+    color: var(--text-color-dark);
+}
+
+/* Quote box in About section */
+.about-quote-box {
+    background: var(--background-sections-light-alt);
+    border-left: 6px solid var(--primary-color);
+    padding: 1.5rem 2rem;
+    margin: 3rem auto;
+    max-width: 750px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    text-align: left;
+    transition: background-color 0.8s ease-in-out, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.about-quote-box p {
+    margin: 0;
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--text-color-light);
+    font-weight: 500;
+}
+
+body.dark-mode .about-quote-box p {
+    color: var(--text-color-dark);
+}
+
+/* Dark mode quote box styling */
+body.dark-mode .about-quote-box {
+    background: var(--background-sections-dark-alt);
+    border-left: 6px solid var(--accent-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Quote icon styling */
+.about-quote-icon {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    min-width: 30px;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode .about-quote-icon {
+    color: var(--accent-color);
+}
+
+/* Quote box hover effect */
+.about-quote-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.1);
+}
+body.dark-mode .about-quote-box:hover {
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+}
+
+/* Skills section grid layout */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+    text-align: left;
+    max-width: 900px;
+}
+
+/* Skill category card styling with glassmorphism */
+.skill-category {
+    background: var(--glass-background-light);
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    border-radius: 14px;
+    padding: 1.8rem;
+    box-shadow: 0 5px 15px var(--shadow-light);
+    border: 1px solid var(--glass-border-light);
+    transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.3s ease, background 0.3s ease, border 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Dark mode skill category card styling */
+body.dark-mode .skill-category {
+    background: var(--glass-background-dark);
+    box-shadow: 0 5px 15px var(--shadow-dark);
+    border: 1px solid var(--glass-border-dark);
+}
+
+/* Skill category hover effect */
+.skill-category:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+}
+body.dark-mode .skill-category:hover {
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+}
+
+/* Skill category heading */
+.skill-category h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-align: center;
+}
+body.dark-mode .skill-category h3 {
+    color: var(--primary-color);
+}
+
+/* Skill list styling */
+.skill-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    columns: 1; /* For single column layout by default */
+}
+
+.skill-list li {
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    color: var(--text-color-light);
+    transition: color 0.3s ease;
+}
+
+body.dark-mode .skill-list li {
+    color: var(--text-color-dark);
+}
+
+.skill-list li i {
+    margin-right: 8px;
+    color: var(--primary-color);
+    font-size: 1.05rem;
+    transition: transform 0.3s ease;
+}
+body.dark-mode .skill-list li i {
+    color: var(--primary-color);
+}
+
+/* Skill list item hover effect */
+.skill-list li:hover i {
+    transform: scale(1.1);
+}
+.skill-list li:hover {
+    color: var(--secondary-color);
+}
+body.dark-mode .skill-list li:hover {
+    color: var(--secondary-color);
+}
+
+/* Projects section grid layout */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    margin-top: 4rem;
+    max-width: 1100px;
+}
+
+/* Project card styling with glassmorphism */
+.project-card {
+    background: var(--glass-background-light);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 20px var(--shadow-light);
+    border: 1px solid var(--glass-border-light);
+    transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.4s ease, background 0.4s ease, border 0.4s ease;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 300px;
+}
+
+/* Dark mode project card styling */
+body.dark-mode .project-card {
+    background: var(--glass-background-dark);
+    box-shadow: 0 8px 20px var(--shadow-dark);
+    border: 1px solid var(--glass-border-dark);
+}
+
+/* Project card hover effect */
+.project-card:hover {
+    transform: translateY(-10px) scale(1.01);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.25);
+}
+body.dark-mode .project-card:hover {
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.25);
+}
+
+/* Project card heading */
+.project-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.6rem;
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+body.dark-mode .project-card h3 {
+    color: var(--primary-color);
+}
+
+/* Project card paragraph */
+.project-card p {
+    font-size: 1rem;
+    color: var(--text-color-light);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    text-align: left;
+    flex-grow: 1; /* Allows paragraph to take available space */
+}
+body.dark-mode .project-card p {
+    color: var(--text-color-dark);
+}
+
+/* Project links styling */
+.project-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.project-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 500;
+    padding: 0.8rem 1.3rem;
+    border-radius: 8px;
+    border: 1px solid var(--primary-color);
+    background-color: transparent;
+    transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    font-size: 0.95rem;
+}
+
+body.dark-mode .project-links a {
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+/* Project links hover effect */
+.project-links a:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(102, 126, 234, 0.2);
+}
+
+body.dark-mode .project-links a:hover {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 10px rgba(102, 126, 234, 0.2);
+}
+
+.project-links a i {
+    font-size: 1rem;
+}
+
+/* Contact section content layout (info and form) */
+.contact-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 3rem;
+    margin-top: 3.5rem;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+/* Contact information column */
+.contact-info {
+    flex: 1;
+    padding-right: 2rem;
+    max-width: 45%;
+}
+
+.contact-info h3 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+body.dark-mode .contact-info h3 {
+    color: var(--primary-color);
+}
+
+.contact-info p {
+    font-size: 1.05rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-color-light);
+    line-height: 1.5;
+}
+body.dark-mode .contact-info p {
+    color: var(--text-color-dark);
+}
+
+.contact-info p i {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+body.dark-mode .contact-info p i {
+    color: var(--primary-color);
+}
+
+.contact-info .contact-prompt {
+    margin-top: 1.5rem;
+    font-style: italic;
+    font-size: 0.95rem;
+    border-left: 3px solid var(--primary-color);
+    padding-left: 10px;
+    opacity: 0.8;
+}
+
+/* Contact form styling with glassmorphism */
+.contact-form {
+    flex: 1;
+    max-width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    background: var(--glass-background-light);
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    border-radius: 14px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px var(--shadow-light);
+    border: 1px solid var(--glass-border-light);
+}
+body.dark-mode .contact-form {
+    background: var(--glass-background-dark);
+    box-shadow: 0 5px 15px var(--shadow-dark);
+    border: 1px solid var(--glass-border-dark);
+}
+
+.contact-form h3 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-weight: 600;
+    text-align: center;
+}
+body.dark-mode .contact-form h3 {
+    color: var(--primary-color);
+}
+
+/* Contact form input and textarea styling */
+.contact-form input,
+.contact-form textarea {
+    padding: 1.1rem 1.4rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    background-color: var(--input-background-light);
+    color: var(--text-color-light);
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out, background-color 0.4s ease-in-out, color 0.4s ease-in-out;
+}
+
+/* Dark mode input/textarea styling */
+body.dark-mode .contact-form input,
+body.dark-mode .contact-form textarea {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--input-background-dark);
+    color: var(--text-color-dark);
+}
+
+/* Placeholder text color for inputs */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(var(--text-color-light-rgb), 0.5);
+}
+
+body.dark-mode .contact-form input::placeholder,
+body.dark-mode .contact-form textarea::placeholder {
+    color: rgba(var(--text-color-dark-rgb), 0.5);
+}
+
+/* Focus styles for inputs */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+/* Textarea specific styling */
+.contact-form textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+/* Submit button styling */
+.contact-form button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 1.1rem 2.5rem;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out, transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.3s ease-in-out;
+    align-self: center;
+    letter-spacing: 0.02em;
+}
+
+/* Submit button hover effect */
+.contact-form button:hover {
+    background-color: #5567D0;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(102, 126, 234, 0.25);
+}
+body.dark-mode .contact-form button {
+    background-color: var(--primary-color);
+    color: white;
+}
+body.dark-mode .contact-form button:hover {
+    background-color: #5567D0;
+    box-shadow: 0 6px 15px rgba(102, 126, 234, 0.25);
+}
+
+/* Form message display */
+#form-message {
+    font-weight: 600;
+    margin-top: 10px;
+    transition: opacity 0.3s ease, color 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+    text-align: center;
+}
+
+#form-message.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Social links in contact section */
+.social-links-contact {
+    margin-top: 3.5rem;
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.social-links-contact a {
+    color: var(--text-color-light);
+    font-size: 2.5rem;
+    transition: color 0.3s ease-in-out, transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+body.dark-mode .social-links-contact a {
+    color: var(--text-color-dark);
+}
+
+.social-links-contact a:hover {
+    color: var(--primary-color);
+    transform: translateY(-8px) scale(1.1);
+}
+body.dark-mode .social-links-contact a:hover {
+    color: var(--primary-color);
+}
+
+/* Footer styling */
+footer {
+    background-color: var(--background-sections-light);
+    color: var(--text-color-light);
+    text-align: center;
+    padding: 2.2rem 0;
+    font-size: 0.95rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.03);
+    transition: background-color 0.8s ease-in-out, color 0.8s ease-in-out, border-top 0.8s ease-in-out;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+}
+
+/* Dark mode footer styling */
+body.dark-mode footer {
+    background-color: var(--background-sections-dark);
+    color: var(--text-color-dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Media queries for responsiveness */
+
+/* Large devices (laptops) */
+@media (max-width: 1200px) {
+    .hero-content {
+        gap: 3rem;
+        padding: 0 1.5rem;
+    }
+    .hero-text h1 {
+        font-size: 3.2rem;
+    }
+    .hero-image img {
+        width: 300px;
+        height: 300px;
+    }
+    .section-container h2 {
+        font-size: 2.8rem;
+    }
+    .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .contact-content {
+        flex-direction: column; /* Stack contact info and form vertically */
+        align-items: center;
+        gap: 2.5rem;
+    }
+    .contact-info, .contact-form {
+        max-width: 100%;
+        padding-right: 0;
+        text-align: center;
+    }
+    .contact-info p {
+        justify-content: center;
+    }
+    .contact-form h3 {
+        text-align: center;
+    }
+    #about p {
+        font-size: 1.1rem;
+    }
+}
+
+/* Medium devices (tablets) */
+@media (max-width: 992px) {
+    .nav-links {
+        display: none; /* Hide nav links on smaller screens */
+    }
+    nav {
+        padding: 0.7rem 1.5rem;
+    }
+    .logo {
+        font-size: 1.6rem;
+    }
+    .dark-mode-button {
+        font-size: 1.3rem;
+        width: 40px;
+        height: 40px;
+    }
+    .hero-content {
+        flex-direction: column; /* Stack hero content vertically */
+        gap: 3rem;
+        text-align: center;
+        padding: 0 1.5rem;
+    }
+    .hero-text {
+        text-align: center;
+    }
+    .hero-text h1 {
+        font-size: 2.8rem;
+    }
+    .hero-text p {
+        font-size: 1rem;
+    }
+    .social-links-home {
+        justify-content: center;
+    }
+    .hero-image img {
+        width: 250px;
+        height: 250px;
+        border-width: 4px;
+    }
+    .section-container {
+        padding: 5rem 1.5rem;
+    }
+    .section-container h2 {
+        font-size: 2.5rem;
+        margin-bottom: 2.5rem;
+    }
+    .section-container p {
+        font-size: 0.95rem;
+    }
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr; /* Single column layout for grids */
+        gap: 2rem;
+    }
+    .skill-category, .project-card {
+        padding: 1.5rem;
+    }
+    .skill-category h3 {
+        font-size: 1.3rem;
+    }
+    .skill-list li {
+        font-size: 0.9rem;
+    }
+    .project-card {
+        min-height: 280px;
+    }
+    .project-card h3 {
+        font-size: 1.4rem;
+    }
+    .project-card p {
+        font-size: 0.9rem;
+    }
+    .project-links {
+        justify-content: center;
+    }
+    .contact-form button {
+        align-self: center;
+    }
+    .social-links-contact a {
+        font-size: 2rem;
+    }
+    #about p {
+        font-size: 1rem;
+    }
+}
+
+/* Small devices (large phones) */
+@media (max-width: 768px) {
+    .hero-text h1 {
+        font-size: 2.4rem;
+    }
+    .hero-text p {
+        font-size: 0.95rem;
+    }
+    .hero-image img {
+        width: 200px;
+        height: 200px;
+    }
+    .section-container {
+        padding: 4rem 1.2rem;
+    }
+    .section-container h2 {
+        font-size: 2.2rem;
+    }
+    .skill-category h3 {
+        font-size: 1.2rem;
+    }
+    .skill-list li {
+        font-size: 0.85rem;
+    }
+    .project-card {
+        min-height: 250px;
+    }
+    .project-card h3 {
+        font-size: 1.2rem;
+    }
+    .project-card p {
+        font-size: 0.85rem;
+    }
+    .project-links a {
+        font-size: 0.85rem;
+        padding: 0.6rem 0.9rem;
+    }
+    .contact-info h3 {
+        font-size: 1.5rem;
+    }
+    .contact-info p {
+        font-size: 0.9rem;
+    }
+    .contact-form h3 {
+        font-size: 1.5rem;
+    }
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form button {
+        font-size: 0.9rem;
+        padding: 1rem 1.2rem;
+    }
+}
+
+/* Extra small devices (phones) */
+@media (max-width: 576px) {
+    .logo {
+        font-size: 1.4rem;
+    }
+    nav {
+        padding: 0.6rem 0.8rem;
+    }
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+    .hero-text p {
+        font-size: 0.85rem;
+    }
+    .hero-image img {
+        width: 160px;
+        height: 160px;
+        border-width: 2px;
+    }
+    .social-links-home {
+        gap: 1.2rem;
+    }
+    .social-links-home a {
+        font-size: 1.8rem;
+    }
+    .section-container {
+        padding: 3rem 0.8rem;
+    }
+    .section-container h2 {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+    }
+    .skill-category {
+        padding: 1.2rem;
+    }
+    .project-card {
+        min-height: 220px;
+        padding: 1.5rem;
+    }
+    .project-card h3 {
+        font-size: 1.1rem;
+    }
+    .project-card p {
+        font-size: 0.75rem;
+    }
+    .project-links {
+        flex-direction: column; /* Stack project links vertically */
+        gap: 0.6rem;
+    }
+    .project-links a {
+        width: 100%;
+        justify-content: center;
+    }
+    .contact-info p {
+        flex-direction: column; /* Stack contact info text vertically */
+        align-items: center;
+        text-align: center;
+        gap: 5px;
+    }
+    .contact-form button {
+        width: 100%;
+        align-self: stretch; /* Make button full width */
+    }
+}
