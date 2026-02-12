@@ -1,11 +1,8 @@
-// 🔴 REPLACE this with your real Formspree form ID
+
 const backendUrl = 'https://formspree.io/f/mdalkdbv';
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* =======================
-       SMOOTH SCROLL + ACTIVE LINK
-    ======================= */
     document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
@@ -41,9 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelector('nav a[href="#home"]')?.classList.add('active');
 
-    /* =======================
-       DARK MODE
-    ======================= */
     const darkModeToggle = document.getElementById('darkModeToggle');
     const body = document.body;
 
@@ -55,16 +49,12 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('theme', theme);
     };
 
-    const savedTheme = localStorage.getItem('theme');
-    setTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        setTheme('light'); 
 
     darkModeToggle.addEventListener('click', () => {
         setTheme(body.classList.contains('dark-mode') ? 'light' : 'dark');
     });
 
-    /* =======================
-       CONTACT FORM (FORMsPREE)
-    ======================= */
     const contactForm = document.querySelector('.contact-form');
     const submitButton = document.getElementById('submit-button');
     const formMessage = document.getElementById('form-message');
